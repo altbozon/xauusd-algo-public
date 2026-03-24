@@ -1,0 +1,33 @@
+# docker-compose.openclaw.yml
+# OpenClaw gateway — drop this alongside your main docker-compose.yml
+# or merge the service into it.
+#
+# Key settings for Oracle ARM64 + MT5 coexistence:
+#   - restart: always  → survives VPS reboots independently of MT5
+#   - platform: linux/arm64 → explicit ARM64 (avoids image pull confusion)
+#   - volume mount for check_mt5.sh → lets OpenClaw run the health check
+#
+# Prerequisites:
+#   - Docker + Docker Compose v2 installed
+#   - OpenClaw cloned and ./scripts/docker/setup.sh already run
+#   - Telegram bot token configured via: docker compose run --rm openclaw-cli channels add
+
+services:
+  openclaw-gateway:
+    image: openclaw/gateway:latest
+    platform: linux/arm64
+    restart: always
+    volumes:
+      - openclaw_data:/home/node/.openclaw
+      # Mount the MT5 check script so OpenClaw can run it
+      - /home/ubuntu/scripts/check_mt5.sh:/usr/local/bin/check_mt5.sh:ro
+      # Mount MT5 logs read-only for direct log access
+      - /home/ubuntu/.wine/drive_c/Program Files/MetaTrader 5/logs:/mt5/logs:ro
+    environment:
+      - NODE_ENV=production
+    # Uncomment to expose the web UI locally (Tailscale-only recommended):
+    # ports:
+    #   - "127.0.0.1:3000:3000"
+
+volumes:
+  openclaw_data:
