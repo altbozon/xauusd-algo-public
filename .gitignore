@@ -1,0 +1,14 @@
+# MT5 compiled binaries (source only)
+*.ex5
+*.ex4
+
+# Large data files
+*.csv
+*.db
+
+# Credentials
+*.env
+*cookies*.json
+
+# macOS
+.DS_Store
