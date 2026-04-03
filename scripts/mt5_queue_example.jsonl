@@ -1,0 +1,2 @@
+{"id":"20260401-120000-MyEA-1","ea":"MyEA_v1","symbol":"XAUUSD","period":1,"from_date":"2025.04.01","to_date":"2026.04.01","workers":2,"model":4,"status":"pending","added_at":"2026-04-01T12:00:00Z"}
+{"id":"20260401-130000-MyEA-2","ea":"AnotherEA_v1","symbol":"USDJPY","period":60,"from_date":"2025.04.01","to_date":"2026.04.01","workers":2,"model":4,"status":"pending","added_at":"2026-04-01T13:00:00Z"}

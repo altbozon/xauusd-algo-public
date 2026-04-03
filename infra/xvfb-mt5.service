@@ -1,0 +1,12 @@
+[Unit]
+Description=Xvfb virtual display for MT5
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/Xvfb :99 -screen 0 1920x1080x24
+Restart=always
+User=ubuntu
+
+[Install]
+WantedBy=multi-user.target

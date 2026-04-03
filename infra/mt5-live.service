@@ -1,0 +1,15 @@
+[Unit]
+Description=MetaTrader 5 Live
+After=network.target xvfb-mt5.service
+Requires=xvfb-mt5.service
+
+[Service]
+Type=simple
+User=ubuntu
+ExecStart=/home/ubuntu/start-mt5-live.sh
+Restart=no
+TimeoutStopSec=30
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target

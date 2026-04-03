@@ -1,0 +1,14 @@
+[Unit]
+Description=MT5 Job Queue Dispatcher
+After=network.target xvfb-mt5.service
+Wants=xvfb-mt5.service
+
+[Service]
+Type=simple
+User=ubuntu
+ExecStart=/usr/bin/python3 /home/ubuntu/scripts/mt5_dispatch.py
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target
